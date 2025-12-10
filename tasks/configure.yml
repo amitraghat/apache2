@@ -1,0 +1,17 @@
+---
+- name: setting up apache web server 
+  template: 
+     src: templates/index.j2  
+     dest: /var/www/html/index.html  
+
+- name: allowing httpd traffic in firewalld 
+  firewalld: 
+     service: http 
+     permanent: yes 
+     immediate: yes 
+     state: enabled 
+
+- name: reload the firewall service 
+  service: 
+     name: firewalld 
+     state: reloaded   

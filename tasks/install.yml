@@ -1,0 +1,6 @@
+---
+- name: Installing the apache latest package 
+  yum: 
+     name: httpd 
+     state: latest 
+...       

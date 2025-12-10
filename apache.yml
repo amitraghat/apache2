@@ -1,0 +1,42 @@
+---
+- name: apache webserver configuration playbook 
+  hosts: dev  
+  become: true 
+  tasks: 
+     - name: Installing apache latest pkg 
+       yum: 
+          name: httpd 
+          state: latest 
+
+     - name: starting and enabling apache httpd server 
+       service: 
+          name: httpd 
+          state: started  
+          enabled: true 
+      
+     - name: setting up apache web server 
+       template: 
+          src: /home/amitsarkar/index.j2 
+          dest: /var/www/html/index.html  
+
+     - name: restarting apache httpd service 
+       service: 
+          name: httpd
+          state: restarted 
+
+     - name: allowing httpd traffic into the firewalld 
+       firewalld: 
+          service: http 
+          permanent: yes 
+          immediate: yes 
+          state: enabled 
+
+     - name: reloading the firewall service 
+       service: 
+          name: httpd 
+          state: reloaded 
+            
+
+
+                 
+
